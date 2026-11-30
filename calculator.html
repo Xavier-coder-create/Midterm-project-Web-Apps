@@ -15,6 +15,27 @@
     </ul>
     </div>
     <h1>Calculator</h1>
-
-    
+    <p>Use this calculator to solve for unknown variables in the SUVAT equations. Enter the known values and select the variable you want to calculate.</p>
+    <ul>
+        <li>enter S</li>
+        <li><input type = "text" id = "S" placeholder="Enter S"></li>
+        <li>enter U</li>
+        <li><input type = "text" id = "U" placeholder="Enter U"></li>
+        <li>enter V</li>
+        <li><input type = "text" id = "V" placeholder="Enter V"></li>
+        <li>enter A</li>
+        <li><input type = "text" id = "A" placeholder="Enter A"></li>
+        <li>enter T</li>
+        <li><input type = "text" id = "T" placeholder="Enter T"></li>
+    </ul>
+    <p>select the variable you want to calculate</p>
+    <ul>
+        <li><Button onclick="calculate('S')">Calculate S</Button></li>
+        <li><Button onclick="calculate('U')">Calculate U</Button></li>
+        <li><Button onclick="calculate('V')">Calculate V</Button></li>
+        <li><Button onclick="calculate('A')">Calculate A</Button></li>
+        <li><Button onclick="calculate('T')">Calculate T</Button></li>
+    </ul>
+    <p id="result"></p>
+    <script src="java.js"></script>
 </body>
