@@ -26,27 +26,13 @@ function calculate(val)
             result = V*V - U*U; 
             result = result/(2*A);
         }
-        document.getElementById('result').innerHTML = result;
-    }
-    //calculate U
-    if (val === 'U')
-    {
-        if (V !=="" && A !=="" && T !=="")
+        else if(S!=="")
         {
-            result = V - A*T;
+            result = S;
         }
-        else if (S!==""&& A!==""&& T!=="")
+        else
         {
-            result = (S - 0.5*A*T*T)/T;
-        }
-        else if (S!==""&& V!==""&& T!=="")
-        {
-            result = (2*S/T) - V;
-        }
-        else if (S!==""&& V!=="" && A!=="")
-        {
-            result = V*V - 2*A*S;
-            result = Math.sqrt(result);
+            result = "Please enter the required values to calculate S";
         }
         document.getElementById('result').innerHTML = result;
     }
@@ -69,6 +55,44 @@ function calculate(val)
         {
             result = V*V - 2*A*S;
             result = Math.sqrt(result);
+        }
+        else if(U!=="")
+        {
+            result = U;
+        }
+        else
+        {
+            result = "Please enter the required values to calculate U";
+        }
+        document.getElementById('result').innerHTML = result;
+    }
+    //calculate U
+    if (val === 'U')
+    {
+        if (V !=="" && A !=="" && T !=="")
+        {
+            result = V - A*T;
+        }
+        else if (S!==""&& A!==""&& T!=="")
+        {
+            result = (S - 0.5*A*T*T)/T;
+        }
+        else if (S!==""&& V!==""&& T!=="")
+        {
+            result = (2*S/T) - V;
+        }
+        else if (S!==""&& V!=="" && A!=="")
+        {
+            result = V*V - 2*A*S;
+            result = Math.sqrt(result);
+        }
+        else if(U!=="")
+        {
+            result = U;
+        }
+        else
+        {
+            result = "Please enter the required values to calculate U";
         }
         document.getElementById('result').innerHTML = result;
     }
@@ -92,47 +116,71 @@ function calculate(val)
             result = U*U + 2*A*S;
             result = Math.sqrt(result);
         }
+        else if(V!=="")
+        {
+            result = V;
+        }
+        else
+        {
+            result = "Please enter the required values to calculate V";
+        }
         document.getElementById('result').innerHTML = result;
     }
     //calculate A
     if (val === 'A')
     {
-        if (U !=="" && V !=="" && T !=="")
+        if (U !=="" && V !=="" && (T !==""||T==="0"))
         {
             result = (V-U)/T;
         }
-        else if (S!==""&& U!==""&& T!=="")
+        else if (S!==""&& U!==""&& (T !==""||T==="0"))
         {
             result = (2*(S-U*T))/(T*T);
         }
-        else if (S!==""&& V!==""&& T!=="")
+        else if (S!==""&& V!==""&& (T !==""||T==="0"))
         {
             result = (2*(V*T-S))/(T*T);
         }
-        else if (S!==""&& U!=="" && V!=="")
+        else if ((S!==""||S==="0")&& U!=="" && V!=="")
         {
             result = (V*V - U*U)/(2*S);
+        }
+        else if(A!=="")
+        {
+            result = A;
+        }
+        else
+        {
+            result = "Please enter the required values to calculate A";
         }
         document.getElementById('result').innerHTML = result;
     }
     //calculate T
     if (val === 'T')
     {
-        if (U !=="" && V !=="" && A !=="")
+        if (U !=="" && V !=="" && (A !==""||A==="0"))
         {
             result = (V-U)/A;
         }
-        else if (S!==""&& U!==""&& V!=="")
+        else if (S!==""&& U!==""&& V!=="" && (U+V)!==0)
         {
             result = (2*S)/(U+V);
         }
-        else if (S!==""&& U!==""&& A!=="")
+        else if (S!==""&& U!==""&& (A!==""||A==="0"))
         {
             result = (-U + Math.sqrt(U*U + 2*A*S))/A;
         }
-        else if (S!==""&& V!=="" && A!=="")
+        else if (S!==""&& V!=="" && (A!==""||A==="0"))
         {
             result = (-V + Math.sqrt(V*V - 2*A*S))/A;
+        }
+        else if(T!=="")
+        {
+            result = T;
+        }
+        else
+        {
+            result = "Please enter the required values to calculate T";
         }
         document.getElementById('result').innerHTML = result;
     }
