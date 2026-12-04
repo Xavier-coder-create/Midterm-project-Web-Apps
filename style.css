@@ -1,3 +1,4 @@
+/*styling for the differnet pages with class names the .lesson for example means the body class of lesson has a light blue background color*/
 .lesson{
     Background-color: #6dfef7;
 }
@@ -11,12 +12,14 @@
     Background-color: #fbb264;
 }
 /*boxs*/
+/*styling for the navbar on every page cause they all have the same class name*/
 .navbar{
     
     border: 2px solid black;
     padding: 10px;
     background-color: rgba(189, 230, 173, 1);
 }
+/*styling for the boxs that contain the content of the lesson and home page accessed using their respective class names*/
 .lesson-content{
     border: 2px solid black;
     padding: 10px;

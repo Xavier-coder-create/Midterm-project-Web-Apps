@@ -2,9 +2,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Practice</title>
+    <!--link to style-->
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="calculator">
+    <!--link to other pages-->
     <div class="navbar">
         <h2>Nav Bar</h2>
         <ul>
@@ -18,6 +20,7 @@
     <p>Use this calculator to solve for unknown variables in the SUVAT equations. Enter the known values and select the variable you want to calculate.</p>
     <ul>
         <li>enter S</li>
+        <!--each variable uses a text input field to rcieve the value with an id to reference it in the javascript-->
         <li><input type = "text" id = "S" placeholder="Enter S"></li>
         <li>enter U</li>
         <li><input type = "text" id = "U" placeholder="Enter U"></li>
@@ -30,12 +33,15 @@
     </ul>
     <p>select the variable you want to calculate</p>
     <ul>
+        <!--buttons wich call the calculate function with the variable name for each one-->
         <li><Button onclick="calculate('S')">Calculate S</Button></li>
         <li><Button onclick="calculate('U')">Calculate U</Button></li>
         <li><Button onclick="calculate('V')">Calculate V</Button></li>
         <li><Button onclick="calculate('A')">Calculate A</Button></li>
         <li><Button onclick="calculate('T')">Calculate T</Button></li>
     </ul>
+    <!--p element with id result to display the calculation result -->
     <p id="result"></p>
+    <!--link to java page-->
     <script src="java.js"></script>
 </body>

@@ -1,53 +1,65 @@
+//javascript func for the calculator.html page
 function calculate(val)
 {
+    //declaring result as 0 to make it not a local variable and to reset it to 0 each time the function is called
     let result = 0;
+    //getting values from input fields and storing them in variables
     let S = (document.getElementById('S').value);
     let U = (document.getElementById('U').value);
     let V = (document.getElementById('V').value);
     let A = (document.getElementById('A').value);
     let T = (document.getElementById('T').value);
-    //Calvculate S
+    //Calculate S
+    //if else statements to check which variable the user wants to find
     if (val === 'S')
     {
+        //checking which varaibles are not empty and using the appropriate formula to calculate S
         if (U !=="" && A !=="" && T !=="")
         {
             result = U*T +0.5*A*T*T;
         }
         else if (U!==""&& V!==""&& T!=="")
         {
+            //using parseFloat to convert the string values to numbers before calculating the average of U and V and multiplying by T becuase they arent auto converted to numbers when using the + operator
             result = ((parseFloat(U)+parseFloat(V))/2) * T;
         }
         else if (V!==""&& A!==""&& T!=="")
         {
             result = V*T - 0.5*A*T*T;
         }
-        else if (U!==""&& V!=="" && A!=="")
+        //checking if u v and a arent empty or a isint 0 to avoid a nan
+        else if (U!==""&& V!=="" && (A!=="" || A==="0"))
         {
             result = V*V - U*U; 
             result = result/(2*A);
         }
+        //checking if s isint empty to return s if already entered
         else if(S!=="")
         {
             result = S;
         }
+        //incase required variables havent been enterd
         else
         {
             result = "Please enter the required values to calculate S";
         }
+        //setting the p element with id result to the result variable
         document.getElementById('result').innerHTML = result;
     }
     //calculate U
     if (val === 'U')
     {
+        //checking whch variables are not empty and using the appropriate formula to calculate U
         if (V !=="" && A !=="" && T !=="")
         {
             result = V - A*T;
         }
-        else if (S!==""&& A!==""&& T!=="")
+        //making sure t doesnt = 0 aswell as not empty to avoid a nan
+        else if (S!==""&& A!==""&& (T!==""||T==="0"))
         {
             result = (S - 0.5*A*T*T)/T;
         }
-        else if (S!==""&& V!==""&& T!=="")
+        else if (S!==""&& V!==""&& (T!==""||T==="0"))
         {
             result = (2*S/T) - V;
         }
@@ -56,58 +68,32 @@ function calculate(val)
             result = V*V - 2*A*S;
             result = Math.sqrt(result);
         }
+        //is u isint blank it equals u 
         else if(U!=="")
         {
             result = U;
         }
+        //incase required variables havent been enterd
         else
         {
             result = "Please enter the required values to calculate U";
         }
-        document.getElementById('result').innerHTML = result;
-    }
-    //calculate U
-    if (val === 'U')
-    {
-        if (V !=="" && A !=="" && T !=="")
-        {
-            result = V - A*T;
-        }
-        else if (S!==""&& A!==""&& T!=="")
-        {
-            result = (S - 0.5*A*T*T)/T;
-        }
-        else if (S!==""&& V!==""&& T!=="")
-        {
-            result = (2*S/T) - V;
-        }
-        else if (S!==""&& V!=="" && A!=="")
-        {
-            result = V*V - 2*A*S;
-            result = Math.sqrt(result);
-        }
-        else if(U!=="")
-        {
-            result = U;
-        }
-        else
-        {
-            result = "Please enter the required values to calculate U";
-        }
+        //setting p element with id result to the result variable
         document.getElementById('result').innerHTML = result;
     }
     //calculate V
     if (val === 'V')
     {
+        //checking whch variables are not empty and using the appropriate formula to calculate V
         if (U !=="" && A !=="" && T !=="")
         {
             result = V + A*T;
         }
-        else if (S!==""&& U!==""&& T!=="")
+        else if (S!==""&& U!==""&& (T!==""||T==="0"))
         {
             result = (2*S/T) - U;
         }
-        else if (S!==""&& A!==""&& T!=="")
+        else if (S!==""&& A!==""&& (T!==""||T==="0"))
         {
             result = (S+0.5*A*T*T)/T;
         }
@@ -116,19 +102,24 @@ function calculate(val)
             result = U*U + 2*A*S;
             result = Math.sqrt(result);
         }
+        //is v isint blank it equals v
         else if(V!=="")
         {
             result = V;
         }
+        //incase required variables havent been enterd
         else
         {
             result = "Please enter the required values to calculate V";
         }
+        //setting p element with id result to the result variable
         document.getElementById('result').innerHTML = result;
     }
     //calculate A
     if (val === 'A')
     {
+        //checking whch variables are not empty and using the appropriate formula to calculate A
+        //making sure if something is divided by a variable that variable isint 0 to avoid a nan
         if (U !=="" && V !=="" && (T !==""||T==="0"))
         {
             result = (V-U)/T;
@@ -145,19 +136,23 @@ function calculate(val)
         {
             result = (V*V - U*U)/(2*S);
         }
+        //is a isint blank it equals a
         else if(A!=="")
         {
             result = A;
         }
+        //incase required variables havent been enterd
         else
         {
             result = "Please enter the required values to calculate A";
         }
+        //setting p element with id result to the result variable
         document.getElementById('result').innerHTML = result;
     }
     //calculate T
     if (val === 'T')
     {
+        //checking whch variables are not empty and using the appropriate formula to calculate T
         if (U !=="" && V !=="" && (A !==""||A==="0"))
         {
             result = (V-U)/A;
@@ -174,24 +169,30 @@ function calculate(val)
         {
             result = (-V + Math.sqrt(V*V - 2*A*S))/A;
         }
+        //is t isint blank it equals t
         else if(T!=="")
         {
             result = T;
         }
+        //incase required variables havent been enterd
         else
         {
             result = "Please enter the required values to calculate T";
         }
+        //setting p element with id result to the result variable
         document.getElementById('result').innerHTML = result;
     }
 }
 //easy problems
 //easy counter declared outside so its not a. local variable
+//counters are used to make it so the problems are looped through and no just the same couple 
 let easyCounter = 0;
 let hardCounter = 0;
+//javascript func for the problems.html page specifically the easy problems button
 function easyProblems()
 {
     //array of easy peoblems to loop through
+    //declaring a array with values already inside its a string array with each one in quotes and commas to seperate
     let easyProblems = [
         "1. A car starts from rest and accelerates at 3 m/s² for 5 seconds. Find its final velocity.",
     "2. A cyclist travels at a constant velocity of 6 m/s for 10 seconds. Find its displacement.",
@@ -207,11 +208,13 @@ function easyProblems()
     //sets p element with id problem to current easy problem
     document.getElementById("problem").innerHTML = easyProblems[easyCounter];
     easyCounter++;
+    //once the counter reachers >9 it resets to 0 so an error isnt thrown and the problems loop through
     if (easyCounter >= easyProblems.length)
     {
         easyCounter = 0;
     }
 }
+//javascript func for the problems.html page specifically the hard problems button
 function hardProblems()
 {
     //array of hard peoblems to loop through
@@ -236,9 +239,12 @@ function hardProblems()
 
     "10. A car travelling at 30 m/s decelerates at 4 m/s². Calculate its velocity after travelling 60 metres and the time taken to travel that distance."
 ];
+    
     //sets p element with id problem to current hard problem
     document.getElementById("problem").innerHTML = hard[hardCounter];
+    //increments the counter so the next problem is displayed when the button is clicked again
     hardCounter++;
+    //once the counter reachers >9 it resets to 0 so an error isnt thrown and the problems loop through
     if (hardCounter >= hard.length)
     {
         hardCounter = 0;
