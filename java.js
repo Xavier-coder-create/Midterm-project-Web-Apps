@@ -9,6 +9,12 @@ function calculate(val)
     let V = (document.getElementById('V').value);
     let A = (document.getElementById('A').value);
     let T = (document.getElementById('T').value);
+    //makes sure time is valid
+    if (Number(T) <0)
+    {
+        document.getElementById('result').innerHTML = "Time cannot be negative";
+        return;
+    }
     //Calculate S
     //if else statements to check which variable the user wants to find
     if (val === 'S')
@@ -67,6 +73,11 @@ function calculate(val)
         {
             result = V*V - 2*A*S;
             result = Math.sqrt(result);
+            //checks if it was a negative number that was square rooted
+            if (isNaN(result))
+            {
+                result = "invalid input NAN error";
+            }
         }
         //is u isint blank it equals u 
         else if(U!=="")
@@ -101,6 +112,11 @@ function calculate(val)
         {
             result = U*U + 2*A*S;
             result = Math.sqrt(result);
+            //checks if it was a negative number that was square rooted
+            if (isNaN(result))
+            {
+                result = "invalid input NAN error";
+            }
         }
         //is v isint blank it equals v
         else if(V!=="")
@@ -164,10 +180,20 @@ function calculate(val)
         else if (S!==""&& U!==""&& (A!==""&& Number(A) !== 0))
         {
             result = (-U + Math.sqrt(U*U + 2*A*S))/A;
+            //checks if it was a negative number that was square rooted
+            if (isNaN(result))
+            {
+                result = "invalid input NAN error";
+            }
         }
         else if (S!==""&& V!=="" && (A!==""&& Number(A) !== 0))
         {
             result = (Number(V) - Math.sqrt(V*V - 2*A*S))/A;
+            //checks if it was a negative number that was square rooted
+            if (isNaN(result))
+            {
+                result = "invalid input NAN error";
+            }
         }
         //is t isint blank it equals t
         else if(T!=="")
@@ -178,6 +204,11 @@ function calculate(val)
         else
         {
             result = "Please enter the required values to calculate T";
+        }
+        //checks if times negative
+        if (Number(result) < 0)
+        {
+            result = "Time cannot be negative";
         }
         //setting p element with id result to the result variable
         document.getElementById('result').innerHTML = result;
