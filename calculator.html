@@ -10,10 +10,11 @@
     <div class="navbar">
         <h2>Nav Bar</h2>
         <ul>
+        <li><a href="resource.html">Resources</a></li>
         <li><a href="index.html">Home</a></li>
         <li><a href="Lesson.html">Suvat Equations</a></li>
         <li><a href="calculator.html">Calculator</a></li>
-        <li><a href="practice.html">Practice</a></li>   
+        <li><a href="practice.html">Practice</a></li>    
     </ul>
     </div>
     <h1>Calculator</h1>
@@ -21,15 +22,16 @@
     <ul>
         <li>enter S</li>
         <!--each variable uses a text input field to rcieve the value with an id to reference it in the javascript-->
-        <li><input type = "text" id = "S" placeholder="Enter S"></li>
+        <!--step = any means any decimal cna be used and min means no negative-->
+        <li><input type = "number" step = "any" min = "0" id = "S" placeholder="Enter S"></li>
         <li>enter U</li>
-        <li><input type = "text" id = "U" placeholder="Enter U"></li>
+        <li><input type = "number" step = "any" id = "U" min = "0" placeholder="Enter U"></li>
         <li>enter V</li>
-        <li><input type = "text" id = "V" placeholder="Enter V"></li>
+        <li><input type = "number" step = "any" id = "V" min = "0" placeholder="Enter V"></li>
         <li>enter A</li>
-        <li><input type = "text" id = "A" placeholder="Enter A"></li>
+        <li><input type = "number" step = "any" id = "A" min = "0"  placeholder="Enter A"></li>
         <li>enter T</li>
-        <li><input type = "text" id = "T" placeholder="Enter T"></li>
+        <li><input type = "number" step = "any" id = "T" min = "0" placeholder="Enter T"></li>
     </ul>
     <p>select the variable you want to calculate</p>
     <ul>

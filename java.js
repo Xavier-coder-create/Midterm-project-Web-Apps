@@ -28,7 +28,7 @@ function calculate(val)
             result = V*T - 0.5*A*T*T;
         }
         //checking if u v and a arent empty or a isint 0 to avoid a nan
-        else if (U!==""&& V!=="" && (A!=="" || A==="0"))
+        else if (U!==""&& V!=="" && A!=="" && Number(A)!==0)
         {
             result = V*V - U*U; 
             result = result/(2*A);
@@ -55,11 +55,11 @@ function calculate(val)
             result = V - A*T;
         }
         //making sure t doesnt = 0 aswell as not empty to avoid a nan
-        else if (S!==""&& A!==""&& (T!==""||T==="0"))
+        else if (S!==""&& A!==""&& (T !== "" && Number(T) !== 0))
         {
             result = (S - 0.5*A*T*T)/T;
         }
-        else if (S!==""&& V!==""&& (T!==""||T==="0"))
+        else if (S!==""&& V!==""&& (T !== "" && Number(T) !== 0))
         {
             result = (2*S/T) - V;
         }
@@ -87,15 +87,15 @@ function calculate(val)
         //checking whch variables are not empty and using the appropriate formula to calculate V
         if (U !=="" && A !=="" && T !=="")
         {
-            result = V + A*T;
+            result = Number(U) + A*T;
         }
-        else if (S!==""&& U!==""&& (T!==""||T==="0"))
+        else if (S!==""&& U!==""&& (T !== "" && Number(T) !== 0))
         {
             result = (2*S/T) - U;
         }
-        else if (S!==""&& A!==""&& (T!==""||T==="0"))
+        else if (S!==""&& A!==""&& (T !== "" && Number(T) !== 0))
         {
-            result = (S+0.5*A*T*T)/T;
+            result = (Number(S)+0.5*A*T*T)/T;
         }
         else if (S!==""&& U!=="" && A!=="")
         {
@@ -120,19 +120,19 @@ function calculate(val)
     {
         //checking whch variables are not empty and using the appropriate formula to calculate A
         //making sure if something is divided by a variable that variable isint 0 to avoid a nan
-        if (U !=="" && V !=="" && (T !==""||T==="0"))
+        if (U !=="" && V !=="" && (T !==""&& Number(T) !== 0))
         {
             result = (V-U)/T;
         }
-        else if (S!==""&& U!==""&& (T !==""||T==="0"))
+        else if (S!==""&& U!==""&& (T !== "" && Number(T) !== 0))
         {
             result = (2*(S-U*T))/(T*T);
         }
-        else if (S!==""&& V!==""&& (T !==""||T==="0"))
+        else if (S!==""&& V!==""&& (T !== "" && Number(T) !== 0))
         {
             result = (2*(V*T-S))/(T*T);
         }
-        else if ((S!==""||S==="0")&& U!=="" && V!=="")
+        else if ((S !== "" && Number(S) !== 0)&& U!=="" && V!=="")
         {
             result = (V*V - U*U)/(2*S);
         }
@@ -153,21 +153,21 @@ function calculate(val)
     if (val === 'T')
     {
         //checking whch variables are not empty and using the appropriate formula to calculate T
-        if (U !=="" && V !=="" && (A !==""||A==="0"))
+        if (U !=="" && V !=="" && (A !== "" && Number(A) !== 0))
         {
             result = (V-U)/A;
         }
-        else if (S!==""&& U!==""&& V!=="" && (U+V)!==0)
+        else if (S!==""&& U!==""&& V!=="" && (Number(U)+Number(V))!==0)
         {
-            result = (2*S)/(U+V);
+            result = (2*S)/(Number(U)+Number(V));
         }
-        else if (S!==""&& U!==""&& (A!==""||A==="0"))
+        else if (S!==""&& U!==""&& (A!==""&& Number(A) !== 0))
         {
             result = (-U + Math.sqrt(U*U + 2*A*S))/A;
         }
-        else if (S!==""&& V!=="" && (A!==""||A==="0"))
+        else if (S!==""&& V!=="" && (A!==""&& Number(A) !== 0))
         {
-            result = (-V + Math.sqrt(V*V - 2*A*S))/A;
+            result = (Number(V) - Math.sqrt(V*V - 2*A*S))/A;
         }
         //is t isint blank it equals t
         else if(T!=="")
@@ -191,6 +191,8 @@ let hardCounter = 0;
 //javascript func for the problems.html page specifically the easy problems button
 function easyProblems()
 {
+    //make it so answerrs stay hidden
+    document.getElementById("solution").hidden = true;
     //array of easy peoblems to loop through
     //declaring a array with values already inside its a string array with each one in quotes and commas to seperate
     let easyProblems = [
@@ -205,8 +207,20 @@ function easyProblems()
     "9. A car accelerates uniformly from 10 m/s to 20 m/s over 5 seconds. Find its displacement.",
     "10. A car travelling at 20 m/s stops in 4 seconds. Find its acceleration."
     ]
+    let easyAnswers = [
+    "1. V = 15 m/s",
+    "2. S = 60 m",
+    "3. A = 5 m/s²",
+    "4. S = 300 m",
+    "5. U = 10 m/s",
+    "6. S = 36 m",
+    "7. T = 5 s",
+    "8. Speed = 29.43 m/s",
+    "9. S = 75 m",
+    "10. A = -5 m/s²"];
     //sets p element with id problem to current easy problem
     document.getElementById("problem").innerHTML = easyProblems[easyCounter];
+    document.getElementById("solution").innerHTML = easyAnswers[easyCounter];
     easyCounter++;
     //once the counter reachers >9 it resets to 0 so an error isnt thrown and the problems loop through
     if (easyCounter >= easyProblems.length)
@@ -217,6 +231,7 @@ function easyProblems()
 //javascript func for the problems.html page specifically the hard problems button
 function hardProblems()
 {
+    document.getElementById("solution").hidden = true;
     //array of hard peoblems to loop through
     let hard = [
         "1. A car travelling at 25 m/s decelerates uniformly and stops after travelling 80 metres. Calculate its acceleration and stopping time.",
@@ -239,9 +254,23 @@ function hardProblems()
 
     "10. A car travelling at 30 m/s decelerates at 4 m/s². Calculate its velocity after travelling 60 metres and the time taken to travel that distance."
 ];
+    let hardAnswers = [
+    "1. A = -3.91 m/s², T = 6.4 s",
+    "2. S = 20.39 m, T = 2.04 s",
+    "3. A = 4 m/s², T = 5 s",
+    "4. T = 4.04 s, V = 39.62 m/s downwards",
+    "5. S = 300 m, T = 20 s",
+    "6. U = 5 m/s, V = 25 m/s",
+    "7. S = 31.86 m, T = 5.10 s",
+    "8. A = 4 m/s², T = 10 s",
+    "9. S = 412.5 m",
+    "10. V = 20.49 m/s, T = 2.38 s"
+];
     
     //sets p element with id problem to current hard problem
     document.getElementById("problem").innerHTML = hard[hardCounter];
+    //sets p element with id answer to current hard answer
+    document.getElementById("solution").innerHTML = hardAnswers[hardCounter];
     //increments the counter so the next problem is displayed when the button is clicked again
     hardCounter++;
     //once the counter reachers >9 it resets to 0 so an error isnt thrown and the problems loop through
@@ -249,4 +278,10 @@ function hardProblems()
     {
         hardCounter = 0;
     }
+}
+//javscript func to show the answer
+function showAnswer()
+{
+    //gets the p element with id solution and sets its hidden to false
+    document.getElementById("solution").hidden = false;
 }
