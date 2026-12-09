@@ -78,6 +78,10 @@ function calculate(val)
             {
                 result = "invalid input NAN error";
             }
+            //gives both positive and negative values for u as it could be either the +- sign means it will display something like +-5
+            else if (result !== 0){
+                result = "±" + result;
+            }
         }
         //is u isint blank it equals u 
         else if(U!=="")
@@ -116,6 +120,11 @@ function calculate(val)
             if (isNaN(result))
             {
                 result = "invalid input NAN error";
+            }
+            //gives both positive and negative values for v as it could be either the +- sign means it will display something like +-5
+            //makes sure result isint 0 as it cant be +- 0
+            else if (result !== 0){
+                result = "±" + result;
             }
         }
         //is v isint blank it equals v
@@ -185,6 +194,12 @@ function calculate(val)
             {
                 result = "invalid input NAN error";
             }
+            //checks if the result is negative and if it is it uses the other formula to get a positive value
+            //since im using the quadratic formula to get time if the result is negative i needa use the  - version instead of the +verson
+            if(result<0)
+            {
+                result = (-U - Math.sqrt(U*U + 2*A*S))/A;
+            }
         }
         else if (S!==""&& V!=="" && (A!==""&& Number(A) !== 0))
         {
@@ -193,6 +208,12 @@ function calculate(val)
             if (isNaN(result))
             {
                 result = "invalid input NAN error";
+            }
+            //checks if the result is negative and if it is it uses the other formula to get a positive value
+            //since im using the quadratic formula to get time if the result is negative i needa use the  + version instead of the - verson
+            if(result<0)
+            {
+                result = (Number(V) + Math.sqrt(V*V - 2*A*S))/A;
             }
         }
         //is t isint blank it equals t
